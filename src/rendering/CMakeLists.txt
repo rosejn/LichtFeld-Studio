@@ -8,6 +8,8 @@ set(RENDERING_SOURCES
         rendering_engine.cpp
         rendering_engine_impl.cpp
         rendering_pipeline.cpp
+        cuda_gl_interop.cpp
+        cuda_gl_kernels.cu
         gs_rasterizer_tensor.cpp
         point_cloud_renderer.cpp
         grid_renderer.cpp
@@ -26,13 +28,6 @@ set(RENDERING_SOURCES
         mesh2splat.cpp
         depth_compositor.cpp
 )
-
-# Conditionally add CUDA GL interop
-if(CUDA_GL_INTEROP_ENABLED)
-    list(APPEND RENDERING_SOURCES
-        cuda_gl_interop.cpp
-        cuda_gl_kernels.cu)
-endif()
 
 add_library(lfs_rendering STATIC ${RENDERING_SOURCES})
 
